@@ -1,16 +1,14 @@
-# Gradiant Descent
+# Results
 
-- for this we have reached a maximum accuracy of 52.31%
-
-```
+```Batch Gradient Descent Results
+[ 153.56294865   51.17862086 -128.10243447  413.78519964  281.97005787
+   -4.45129298  -54.05163155 -195.54915293  109.43249545  352.14982927
+  125.42236781]
 Normal Equation Result:
-[ 151.25173026   59.96817259 -191.8628903   560.48952165  307.11788178
- -587.53723398  337.68604254  -22.2289621    46.8413836   672.44179894
-    7.15594946]
-Predicted: 200.20 | Actual: 279.00
-Predicted: 88.28 | Actual: 87.00
-Predicted: 211.76 | Actual: 257.00
-Predicted: 186.05 | Actual: 257.00
-Predicted: 98.94 | Actual: 90.00
-Model Accuracy (R2 Score): 52.31%
-```
+[ 153.66510837   32.63612998 -224.93644665  509.28562582  338.0595768
+ -704.77282134  517.20971501    6.12041964   13.44073803  734.9330996
+   40.00213057]
+Gradient Descent R2: 52.34%
+Normal Equation R2:  54.29%```
+
+- We will need to improve on this and achieve a better score

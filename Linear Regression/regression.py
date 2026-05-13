@@ -1,4 +1,4 @@
-# the general goal  is we want to minimize 1/2(h(x) - y)^2
+# the general goal  is we want to minimize 1/(2m) (h(x) - y)^2
 # h(x) = x0θ0 + x1θ1 + x2θ2 ... _ xnθn
 # if there are n dimensions there will be n+1 since x0 is considered to be a constant
 
@@ -6,6 +6,9 @@
 from sklearn.datasets import load_diabetes
 import numpy as np
 import random
+
+# helper functions
+from helperfunctions import get_r2_score
 
 def get_regression(X, y, max_iters = 1000, learning_rate = 0.6):
 
@@ -55,34 +58,28 @@ y_train, y_test = dataset.target[train_idx], dataset.target[test_idx]
 
 output = get_regression(X = X_train, y = y_train)
 
+# bias values
 X_b = np.c_[np.ones(X_train.shape[0]), X_train]
 y_b = y_train.reshape(-1, 1)
 
+
+# regression based on the normal equaltions
 theta_best = np.linalg.inv(X_b.T @ X_b) @ X_b.T @ y_b
+
+print("Batch Gradient Descent Results")
+print(output)
 
 print("Normal Equation Result:")
 print(theta_best.flatten())
 
-X_test_bias = np.c_[np.ones(X_test.shape[0]), X_test]
-y_test_column = y_test.reshape(-1, 1)
+# Accuracy for Gradient Descent
+gd_accuracy = get_r2_score(output, X_test, y_test)
 
-# Get Predictions
-predictions = X_test_bias @ output.reshape(-1, 1)
+# Accuracy for Normal Equation
+ne_accuracy = get_r2_score(theta_best, X_test, y_test)
 
-# Calculate R-squared
-rss = np.sum((predictions - y_test_column) ** 2) # Residual sum of squares
-tss = np.sum((y_test_column - np.mean(y_test_column)) ** 2) # Total sum of squares
-
-r2_percentage = (1 - (rss / tss)) * 100
-
-
-# Use the actual predictions vector
-for i in range(5):
-    print(f"Predicted: {predictions[i][0]:.2f} | Actual: {y_test[i]:.2f}")
-
-
-print(f"Model Accuracy (R2 Score): {r2_percentage:.2f}%")
-
+print(f"Gradient Descent R2: {gd_accuracy:.2f}%")
+print(f"Normal Equation R2:  {ne_accuracy:.2f}%")
 
 
 
