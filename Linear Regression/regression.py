@@ -10,7 +10,7 @@ import random
 # helper functions
 from helperfunctions import get_r2_score
 
-def get_regression(X, y, max_iters = 1000, learning_rate = 0.6):
+def get_regression(X, y, max_iters = 100000, learning_rate = 3, decay = 0.01):
 
   y = y.reshape(-1, 1)
 
@@ -19,13 +19,16 @@ def get_regression(X, y, max_iters = 1000, learning_rate = 0.6):
 
   theta = np.random.randn(dimensions + 1, 1)
   X_bias = np.c_[np.ones(entities), X]
-  for _ in range(max_iters):
+  for i in range(max_iters):
     # when we update theta we update the entire array, basiclly theta = theta - (alpha * gradiant), where alpha is the learning rate 
     h = X_bias @ theta # h(x) function
 
+    # decaying the learning rate allows us to take larger steps when we are far away from the to optimal solutiona and smaller steps when we are close
+    current_lr = learning_rate / (1 + decay * i) 
+
     # general formula is 1 / n * (target - (h - y))
     gradient = (1 / entities) * (X_bias.T @ (h - y))
-    theta = theta - ( learning_rate * gradient ) 
+    theta = theta - ( current_lr * gradient ) 
 
   return theta.flatten()
 
