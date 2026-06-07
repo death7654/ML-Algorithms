@@ -55,3 +55,25 @@ std::unique_ptr<std::vector<std::vector<double>>> read_csv(std::string *filename
 
   return vecPtr;
 }
+
+double random()
+{
+  static u64 s0 = 123456789;
+  static u64 s1 = 362436069;
+
+  u64 x = s0;
+  u64 const y = s1;
+
+  s0 = y;
+  x ^= x << 23;
+  s1 = x ^ y ^ (x >> 17) ^ (y >> 26);
+  u64 raw_int = s1 + y;
+  double zero_to_one = (double)raw_int / (double)UINT64_MAX;
+  return (zero_to_one * 0.02) - 0.01;
+}
+
+
+
+
+
+

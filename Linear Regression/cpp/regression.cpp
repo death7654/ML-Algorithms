@@ -31,11 +31,64 @@
   Resources Used
 
   - https://www.geeksforgeeks.org/machine-learning/ml-linear-regression/
-
    ----------------------------------------- */
 
 #include "./regression.hpp"
 
+
+std::vector<double> batch_gradient_decenst(std::vector<double> coef, std::vector<std::vector<double>> dataset)
+{
+  // get the dimensions of the dataset
+  int rows = dataset.size(); 
+  int dimensions = coef.size();
+
+  // training loop
+  for(int _ = 0; _ < iterations; _++)
+  {
+
+    // initialize weights per iteration to 0
+    std::vector<double> iter_weights(dimensions); 
+
+    // since this is batch, we process all rows per iteration
+    for(int i = 0; i < rows; i++)
+    {
+      // initialize variables that are needed, plus target which is our goal value
+      double total = 0;
+      double error = 0;
+      double target = dataset[i][dimensions - 1];
+
+      // calculate the error differences and accumulate them, while ignoring theta0
+      for(int j = 0; j < dimensions - 1; j++)
+      {
+        total = total + coef[j+1]*dataset[i][j];
+      }
+
+      // add the constant or theta 0 to the total
+      total += coef[0];
+
+      // calculate error margin
+      error = target - total;
+
+      // add error weights to theta0 of iteration weights
+      iter_weights[0] += error;
+
+      // optimize iteration weights for the next row
+      for(int j = 0; j < dimensions - 1; j++)
+      {
+        iter_weights[j+1] = iter_weights[j+1] + (dataset[i][j] * error);
+      }
+    }
+
+    // apply the iteration weights to the actaul weights
+    for(int i = 0; i < dimensions; i++)
+    {
+      double learning_bias = (learning_rate * iter_weights[i]) / rows;
+      coef[i] += learning_bias;
+    }
+  }
+
+  return coef;
+}
 
 int main(void)
 {
@@ -51,9 +104,20 @@ int main(void)
   int dimensions = dataset[0].size();
   printf("File Name: %s\nRows: %d\nDimensions:%d\n", filename.c_str(), rows, dimensions);
 
+  std::vector<double> coeff(dimensions);
   for(int i = 0; i < dimensions; i++)
   {
-    printf("%f\t", dataset[0][i]);
+    coeff[i] = random();
   }
-  printf("\n");
+
+  coeff = batch_gradient_decenst(coeff, dataset);
+
+  printf("Linear Regression Equation using Batch Gradient Decent\n\n");
+  printf("%f + ", coeff[0]);
+  int i = 1;
+  for(i = 1; i < coeff.size() - 1; i++)
+  {
+    printf("%fx^%d + ", coeff[i], i);
+  }
+  printf("%fx^%d\n", coeff[dimensions - 1], i);
 }
