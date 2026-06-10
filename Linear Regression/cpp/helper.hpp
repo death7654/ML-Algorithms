@@ -34,3 +34,4 @@ std::unique_ptr<std::vector<std::vector<double>>> read_csv(std::string *filename
 
 */
 double random();
+double calculate_mse(std::vector<double> coeff, std::vector<std::vector<double>> dataset);

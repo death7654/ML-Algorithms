@@ -30,7 +30,7 @@
     
   Resources Used
 
-  - https://www.geeksforgeeks.org/machine-learning/ml-linear-regression/
+  - https://www.geeksforgeeks.org/machine-learning/ml-linear-regression/m
    ----------------------------------------- */
 
 #include "./regression.hpp"
@@ -90,6 +90,7 @@ std::vector<double> batch_gradient_decenst(std::vector<double> coef, std::vector
   return coef;
 }
 
+
 int main(void)
 {
   std::string filename = "diabetes.csv";
@@ -120,4 +121,7 @@ int main(void)
     printf("%fx^%d + ", coeff[i], i);
   }
   printf("%fx^%d\n", coeff[dimensions - 1], i);
+
+  double mse = calculate_mse(coeff, dataset);
+  printf("MSE: %f", mse);
 }

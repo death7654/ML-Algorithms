@@ -72,6 +72,34 @@ double random()
   return (zero_to_one * 0.02) - 0.01;
 }
 
+double calculate_mse(std::vector<double> coeff, std::vector<std::vector<double>> dataset)
+{
+  int rows = dataset.size();
+  int dimensions = dataset[0].size();
+  int target = dimensions - 1;
+  double mse = 0;
+  double predicted_value = 0;
+  double target_value = 0;
+  double residual = 0;
+
+  for(int i = 0; i < rows; i++)
+  {
+    target_value = dataset[i][target];
+    predicted_value = 0;
+
+    for(int j = 0; j < target; j++)
+    {
+      predicted_value += (coeff[j+1] * dataset[i][j]);
+    }
+    predicted_value += coeff[0];
+    residual = target_value - predicted_value;
+
+    mse += (residual * residual);
+  }
+
+  return mse / rows;
+}
+
 
 
 
