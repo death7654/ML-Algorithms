@@ -100,6 +100,68 @@ double calculate_mse(std::vector<double> coeff, std::vector<std::vector<double>>
   return mse / rows;
 }
 
+void z_score(std::vector<std::vector<double>>& data)
+{
+  double mean = 0;
+  double variance = 0;
+  double standard_deviation = 0;
+
+  int rows = data.size();
+
+  if(rows == 0)
+  {
+    printf("Empty Set\n");
+    return;
+  }
+
+  int dimensions = data[0].size();
+
+  for(int i = 0; i < dimensions; i++)
+  {
+    mean = 0;
+    variance = 0;
+    standard_deviation = 0;
+    double sum = 0;
+    for(int j = 0; j < rows; j++)
+    {
+      sum += data[j][i];
+    }
+    mean = sum / rows;
+
+    sum = 0;
+
+    for(int j = 0; j < rows; j++)
+    {
+      sum = sum + (data[j][i] - mean) * (data[j][i] - mean);
+    }
+
+    variance = sum / rows;
+
+    standard_deviation = sqrt(variance);
+
+    if (standard_deviation == 0)
+    {
+      for(int j = 0; j < rows; j++)
+      {
+        data[j][i] = 0;
+      }
+      continue;
+    }
+
+    double current = 0;
+    for(int j = 0; j < rows; j++)
+    {
+      current = data[j][i];
+      current = current - mean;
+      current = current / standard_deviation;
+      data[j][i] = current;
+    }
+  }
+}
+
+
+
+
 
 
 
