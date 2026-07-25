@@ -114,7 +114,7 @@ void z_score(std::vector<std::vector<double>>& data)
     return;
   }
 
-  int dimensions = data[0].size();
+  int dimensions = data[0].size() - 1;
 
   for(int i = 0; i < dimensions; i++)
   {

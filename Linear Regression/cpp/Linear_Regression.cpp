@@ -33,7 +33,7 @@
   - https://www.geeksforgeeks.org/machine-learning/ml-linear-regression/m
    ----------------------------------------- */
 
-#include "./regression.hpp"
+#include "./Linear_Regression.hpp"
 
 
 std::vector<double> batch_gradient_decenst(std::vector<double> coef, std::vector<std::vector<double>> dataset)
