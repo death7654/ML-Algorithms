@@ -83,7 +83,7 @@ int knn_predict(const std::vector<double> &input,
 
   int class_a = 0;
   int class_b = 0;
-  for (int i = 0; i < (k * 2); i++)
+  for (int i = 0; i < k_neighbors.size(); i++)
   {
     if (k_neighbors[i].label == 0)
     {
