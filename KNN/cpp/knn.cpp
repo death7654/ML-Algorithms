@@ -119,9 +119,9 @@ int main(void)
   std::vector<double> sample_input = {5.1, 3.5, 1.4, 0.2};
   int k = 3;
 
-  double predicted_class = knn_predict(sample_input, dataset, k);
+  int predicted_class = knn_predict(sample_input, dataset, k);
 
-  printf("Predicted Class %f", predicted_class);
+  printf("Predicted Class %d", predicted_class);
 
   return 0;
 }
