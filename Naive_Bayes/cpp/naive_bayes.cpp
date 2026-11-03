@@ -1,6 +1,6 @@
 #include "naive_bayes.hpp"
 
-int bayes(std::vector<std::vector<double>> dataset, double *input, int num_classes)
+int bayes(std::vector<std::vector<double>> dataset, std::vector<double> input, int num_classes)
 {
   int rows = dataset.size();
   int dimensions = dataset[0].size();
@@ -69,7 +69,7 @@ int main(void)
   int dimensions = dataset[0].size();
   printf("File Name: %s\nRows: %d\nDimensions: %d\n", filename.c_str(), rows, dimensions);
 
-  double input[] = {6.3,2,1.0,1.5};
+  std::vector<double> input = {6.3,2,1.0,1.5};
   int predicted = bayes(dataset, input, 3);
 
   printf("Predicted Class %d", predicted);
