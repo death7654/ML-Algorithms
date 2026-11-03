@@ -38,3 +38,6 @@ double calculate_mse(std::vector<double> coeff, std::vector<std::vector<double>>
 
 
 void z_score(std::vector<std::vector<double>>& data);
+
+std::vector<std::vector<double>> one_shot_encoder(std::vector<std::vector<double>> dataset);
+

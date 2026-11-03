@@ -159,6 +159,11 @@ void z_score(std::vector<std::vector<double>>& data)
   }
 }
 
+// std::vector<std::vector<double>> one_shot_encoder(std::vector<std::vector<double>> dataset)
+// {
+//   int dimensions = dataset[0].size();
+// }
+
 
 
 
