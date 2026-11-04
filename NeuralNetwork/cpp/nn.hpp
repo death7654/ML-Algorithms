@@ -5,10 +5,10 @@
 
 typedef struct
 {
-  int *perceptron; // stored as an array
+  double *perceptron; // stored as an array
+  int preceptron_count;
   double *weights;
   double *bias;
-
 } _layer;
 
 typedef struct
