@@ -6,7 +6,7 @@
 typedef struct
 {
   double *perceptron; // stored as an array
-  int preceptron_count;
+  int perceptron_count;
   double *weights;
   double *bias;
 } _layer;
